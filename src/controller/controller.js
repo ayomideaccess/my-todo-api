@@ -41,7 +41,7 @@ const completeToDo = async (req, res) => {
         if (!updatedToDo) {
             return res.status(404).json({ message: 'ToDo not found' });
         }
-        updatedToDo.completed = !updatedToDo;
+        updatedToDo.completed = !updatedToDo.completed;
         await updatedToDo.save();
         res.status(200).json(updatedToDo);
     } catch (error) {
